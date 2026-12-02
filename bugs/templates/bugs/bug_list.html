@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bug Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        form {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        input, textarea, select, button {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+        }
+        button {
+            width: auto;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+            border: none;
+            margin-right: 8px;
+        }
+        .secondary {
+            background: #10b981;
+        }
+        .danger {
+            background: #ef4444;
+        }
+        .card {
+            background: white;
+            padding: 18px 20px;
+            margin: 12px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .meta {
+            color: #6b7280;
+            font-size: 13px;
+        }
+        .status {
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+        .actions {
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐞 Smart Bug Tracker</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Bug Title" required>
+            <br>
+            <textarea name="description" placeholder="Description" rows="4"></textarea>
+            <br>
+            <select name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
+            <br><br>
+            <button type="submit">Add Bug</button>
+        </form>
+
+        {% for bug in bugs %}
+            <div class="card">
+                <div class="card-top">
+                    <h3>{{ bug.title }}</h3>
+                    <span class="meta">{{ bug.get_priority_display }}</span>
+                </div>
+                <p>{{ bug.description|default:"No description provided." }}</p>
+                <p class="status">Status: {{ bug.get_status_display }}</p>
+                <div class="actions">
+                    <a href="{% url 'update_bug_status' bug.id 'in_progress' %}"><button type="button" class="secondary">Start Progress</button></a>
+                    <a href="{% url 'update_bug_status' bug.id 'closed' %}"><button type="button" class="danger">Close</button></a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No bugs yet!</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

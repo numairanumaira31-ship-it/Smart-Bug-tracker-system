@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#0f172a;display:flex;justify-content:center;align-items:center;min-height:100vh;color:white}
+.card{background:rgba(255,255,255,0.07);backdrop-filter:blur(25px);border:1px solid rgba(255,255,255,0.1);padding:40px;border-radius:24px;width:420px}
+.logo{font-size:26px;font-weight:800;text-align:center} .logo span{color:#38bdf8}
+.subtitle{text-align:center;color:#94a3b8;margin:10px 0 25px;font-size:14px}
+label{font-size:13px;color:#cbd5e1;margin-top:15px;display:block;margin-bottom:6px}
+form p{margin:12px 0}
+input{width:100%;padding:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:white;outline:none}
+input:focus{border-color:#38bdf8}
+.btn{width:100%;margin-top:25px;padding:14px;background:linear-gradient(135deg,#38bdf8,#6366f1);border:none;border-radius:12px;color:white;font-weight:700;cursor:pointer}
+.footer{text-align:center;margin-top:20px;font-size:13px;color:#94a3b8} .footer a{color:#38bdf8;text-decoration:none;font-weight:600}
+.error{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;padding:10px;border-radius:10px;font-size:13px;margin-bottom:15px;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">🐞 <span>Smart</span>BugTracker</div>
+<p class="subtitle">Create your free account to get started.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post">{% csrf_token %}
+{% if form %}
+{{ form.as_p }}
+<button class="btn" type="submit">Create Account →</button>
+{% else %}
+<label>Username</label><input type="text" name="username" placeholder="e.g. ahmed123" required>
+<label>Email</label><input type="email" name="email" placeholder="ahmed@email.com" required>
+<label>Password</label><input type="password" name="password" placeholder="Min. 6 characters" required>
+<button class="btn" type="submit">Create Account →</button>
+{% endif %}
+</form>
+<div class="footer">Already have an account? <a href="/login/">Login</a></div>
+</div>
+</body>
+</html>
