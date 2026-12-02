@@ -48,6 +48,18 @@ class BugTrackerTests(TestCase):
         self.assertContains(response, '1 high-priority issue(s) still active')
         self.assertContains(response, '1 active issue(s) need an owner')
 
+    def test_dashboard_renders_when_no_bugs_exist(self):
+        from django.contrib.auth.models import User
+
+        user = User.objects.create_user(username='empty-dashboard-user', password='test-password')
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('dashboard'), HTTP_HOST='localhost')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Dashboard | Smart Bug Tracker')
+        self.assertContains(response, 'No urgent triage signals right now')
+
     def test_create_bug_from_post_normalizes_priority(self):
         response = self.client.post(
             reverse('bug_list'),

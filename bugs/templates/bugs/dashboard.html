@@ -182,7 +182,7 @@
 						<div class="chart-group">
 							<div class="chart-title"><span>BY PRIORITY</span><span>TRIAGE MIX</span></div>
 							{% for item in priority_distribution %}
-							<disv class="bar-row"><span class="bar-label">{{ item.label }}</span><div class="track"><div class="fill {{ item.label|lower }}" style="width: {% widthratio item.value total_bugs 100 %}%"></div></div><span class="bar-value">{{ item.value }}</span></div>
+							<div class="bar-row"><span class="bar-label">{{ item.label }}</span><div class="track"><div class="fill {{ item.label|lower }}" style="width: {% widthratio item.value total_bugs 100 %}%"></div></div><span class="bar-value">{{ item.value }}</span></div>
 							{% endfor %}
 						</div>
 					</div>
