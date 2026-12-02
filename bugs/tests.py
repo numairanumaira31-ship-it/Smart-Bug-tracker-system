@@ -60,6 +60,27 @@ class BugTrackerTests(TestCase):
         self.assertContains(response, 'Dashboard | Smart Bug Tracker')
         self.assertContains(response, 'No urgent triage signals right now')
 
+    def test_seed_demo_data_creates_up_to_100_bugs_without_duplicates(self):
+        from django.core.management import call_command
+
+        call_command('seed_demo_data')
+        call_command('seed_demo_data')
+
+        self.assertEqual(Bug.objects.count(), 100)
+        self.assertEqual(Bug.objects.filter(status='open').count(), 40)
+        self.assertEqual(Bug.objects.filter(priority='high').count(), 25)
+        self.assertEqual(Bug.objects.filter(title__startswith='[Demo] ').count(), 100)
+
+        from django.contrib.auth.models import User
+
+        user = User.objects.create_user(username='demo-dashboard-user', password='test-password')
+        self.client.force_login(user)
+        response = self.client.get(reverse('dashboard'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['total_bugs'], 100)
+        self.assertContains(response, '[Demo] ')
+
     def test_create_bug_from_post_normalizes_priority(self):
         response = self.client.post(
             reverse('bug_list'),
